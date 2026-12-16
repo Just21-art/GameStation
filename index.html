@@ -6,23 +6,50 @@
     <title>GameStation</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #0a0a0a; color: white; overflow-x: hidden; background-image: radial-gradient(circle at 50% 50%, rgba(138, 43, 226, 0.15) 0%, transparent 70%); }
         
-        #boot-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; display: flex; align-items: center; justify-content: center; z-index: 1000; transition: opacity 0.8s ease, visibility 0.8s ease; }
+        body {
+            background-color: #0a0a0a;
+            color: white;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 50% 50%, rgba(138, 43, 226, 0.15) 0%, transparent 70%);
+        }
+
+        /* --- 1. ЗАСТАВКА --- */
+        #boot-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; display: flex; align-items: center; justify-content: center;
+            z-index: 1000; transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
         #boot-screen.fade-out { opacity: 0; visibility: hidden; }
         .boot-logo-img { width: 150px; height: auto; animation: pulse 1.5s infinite alternate; }
-        @keyframes pulse { 0% { transform: scale(0.95); opacity: 0.8; } 100% { transform: scale(1.05); opacity: 1; filter: drop-shadow(0 0 25px rgba(255, 140, 0, 0.9)); } }
+        @keyframes pulse {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            100% { transform: scale(1.05); opacity: 1; filter: drop-shadow(0 0 25px rgba(255, 140, 0, 0.9)); }
+        }
 
-        #gs1-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; display: none; align-items: center; justify-content: center; z-index: 950; flex-direction: row; gap: 10px; transition: opacity 0.8s ease, visibility 0.8s ease; }
+        /* --- 2. АНИМАЦИЯ GS1 --- */
+        #gs1-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; display: none; align-items: center; justify-content: center;
+            z-index: 950; flex-direction: row; gap: 10px;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
         #gs1-screen.active { display: flex; }
         #gs1-screen.fade-out { opacity: 0; visibility: hidden; }
         .gs1-letter { font-size: 80px; font-weight: 100; color: #fff; opacity: 0; text-shadow: 0 0 20px rgba(255, 255, 255, 0.5); }
         .gs1-letter.show { animation: fadeInLetter 0.5s forwards; }
         @keyframes fadeInLetter { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
 
-        #login-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #1a0033, #0a001a); display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 900; transition: opacity 0.5s ease; }
+        /* --- 3. ЭКРАН АККАУНТА --- */
+        #login-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #1a0033, #0a001a);
+            display: none; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 900;
+        }
         #login-screen.active { display: flex; }
-        .login-logo-corner { position: absolute; top: 30px; left: 30px; width: 80px; opacity: 0.8; }
+        .login-logo-corner { position: absolute; top: 30px; left: 30px; width: 80px; opacity: 0.8; animation: fadeIn 1s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 0.8; } }
         .login-title { font-size: 36px; font-weight: bold; margin-bottom: 40px; text-shadow: 0 0 20px #8a2be2; text-align: center; }
         .create-account-btn { width: 100px; height: 100px; border-radius: 50%; background: rgba(138, 43, 226, 0.2); border: 3px dashed #8a2be2; display: flex; align-items: center; justify-content: center; font-size: 50px; color: #8a2be2; cursor: pointer; transition: all 0.3s ease; margin-bottom: 20px; }
         .create-account-btn:hover { background: rgba(138, 43, 226, 0.4); transform: scale(1.1); }
@@ -35,6 +62,7 @@
         .avatar { width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(45deg, #ff3333, #8a2be2); display: flex; align-items: center; justify-content: center; font-size: 50px; font-weight: bold; color: white; border: 4px solid white; box-shadow: 0 0 20px #8a2be2; }
         .user-name { margin-top: 15px; font-size: 24px; font-weight: bold; }
 
+        /* --- 4. ВИТРИНА ИГР --- */
         #main-content { display: none; opacity: 0; transition: opacity 0.5s ease; }
         #main-content.show { display: block; opacity: 1; }
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
@@ -58,6 +86,7 @@
         .play-btn:hover { background: #ff5555; box-shadow: 0 0 15px rgba(255, 51, 51, 0.5); }
         footer { text-align: center; padding: 30px; color: #555; font-size: 14px; border-top: 1px solid #222; margin-top: 40px; }
 
+        /* --- 5. ЭКРАН ПРОФИЛЯ И МАГАЗИНА --- */
         #profile-screen, #store-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #0a0a1a, #1a0033); display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 1000; }
         #profile-screen.active, #store-screen.active { display: flex; }
         .profile-card, .store-container { background: rgba(0, 0, 0, 0.6); border: 1px solid #8a2be2; border-radius: 20px; padding: 40px; display: flex; flex-direction: column; align-items: center; box-shadow: 0 0 30px rgba(138, 43, 226, 0.3); max-width: 90%; width: 400px; }
@@ -129,7 +158,9 @@
                 <div class="top-right-avatar" id="cornerAvatar">M</div>
             </div>
         </header>
+
         <main class="games-grid">
+            <!-- ИГРА 1 -->
             <div class="game-card">
                 <div class="card-image"><span style="font-size: 50px;">🍦</span><div class="badge">v1.0 Release</div></div>
                 <div class="card-content">
@@ -138,6 +169,8 @@
                     <a href="https://just21-art.github.io/CreamTime/" class="play-btn" target="_blank">▶ ИГРАТЬ</a>
                 </div>
             </div>
+
+            <!-- ИГРА 2 -->
             <div class="game-card">
                 <div class="card-image"><span style="font-size: 50px;">🟨</span><div class="badge">v1.5</div></div>
                 <div class="card-content">
@@ -146,6 +179,8 @@
                     <a href="https://just21-art.github.io/Cube-Clash/" class="play-btn" target="_blank">▶ ИГРАТЬ</a>
                 </div>
             </div>
+
+            <!-- ИГРА 3 -->
             <div class="game-card">
                 <div class="card-image"><span style="font-size: 50px;">🚗</span><div class="badge" style="color: #ffaa00; border-color: #ffaa00;">Alpha 0.10</div></div>
                 <div class="card-content">
@@ -154,7 +189,18 @@
                     <a href="https://just21-art.github.io/Rebate/" class="play-btn" target="_blank">▶ ИГРАТЬ</a>
                 </div>
             </div>
+
+            <!-- ИГРА 4: ШАХМАТЫ -->
+            <div class="game-card">
+                <div class="card-image"><span style="font-size: 50px;">♟️</span><div class="badge">v1.1</div></div>
+                <div class="card-content">
+                    <h2 class="card-title">Шахматы</h2>
+                    <p class="card-desc">Классические шахматы прямо в браузере. Полноценная доска, проверка ходов, защита короля и приятный интерфейс. Сыграй партию с другом!</p>
+                    <a href="https://just21-art.github.io/Chess/" class="play-btn" target="_blank">▶ ИГРАТЬ</a>
+                </div>
+            </div>
         </main>
+
         <footer>© 2026 Just21. Сделано с душой и на чистом коде.</footer>
     </div>
 
